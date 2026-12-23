@@ -1,0 +1,175 @@
+{
+  "_doc": "Each skill's SKILL.md = its core card (tools/skill-src/<skill>.core.md) + the full text of the skills listed here, inlined. Nothing important lives in a reference: agents get all of it preloaded. Rebuild with `node tools/compose-skills.mjs`.",
+  "design-craft": [],
+  "product-design": [],
+  "design-critique": [],
+  "design-system": [
+    "references/ds-index.md",
+    "references/ds-knowledge/index.md",
+    "references/ds-library.md",
+    "references/ds-manifest/index.md",
+    "references/ds-change-proposal/index.md",
+    "references/brand-mode/index.md",
+    "references/design-tokens.md",
+    "references/ds-code-kit/index.md"
+  ],
+  "ux-writing": [
+    "references/copy-craft.md",
+    "references/ux-writing.md",
+    "references/localization-ops.md"
+  ],
+  "copywriting": [
+    "references/copywriting/index.md",
+    "references/upstream/coreyhaines--copywriting/index.md",
+    "references/upstream/coreyhaines--copy-editing/index.md",
+    "references/humanizer/index.md",
+    "references/upstream/coreyhaines--emails/index.md",
+    "references/upstream/coreyhaines--ad-creative/index.md"
+  ],
+  "motion-craft": [
+    "references/motion-design/index.md",
+    "references/motion-build-figma.md",
+    "references/lottie-motion/index.md",
+    "@../knowledge/library/research/motion-research.md"
+  ],
+  "prototyping": [
+    "references/prototype-from-brief.md",
+    "references/prototype-build.md",
+    "references/upstream/emil--prototype/index.md"
+  ],
+  "illustration-craft": [
+    "references/visual-assets.md",
+    "references/upstream/svg-creator/index.md"
+  ],
+  "product-management": [
+    "references/prd-writing/index.md",
+    "references/create-prd.md",
+    "references/one-pager.md",
+    "references/doc-templates/index.md",
+    "references/opportunity-solution-tree.md",
+    "references/pre-mortem.md",
+    "references/prioritize-features.md",
+    "references/upstream/phuryn--user-stories/index.md",
+    "references/upstream/phuryn--prioritization-frameworks/index.md",
+    "references/upstream/phuryn--strategy-red-team/index.md"
+  ],
+  "ux-research": [
+    "references/product-research.md",
+    "references/upstream/phuryn--interview-script/index.md",
+    "references/upstream/phuryn--summarize-interview/index.md",
+    "references/upstream/phuryn--survey-design/index.md",
+    "references/upstream/phuryn--identify-assumptions-new/index.md",
+    "references/upstream/phuryn--user-personas/index.md",
+    "references/upstream/phuryn--customer-journey-map/index.md",
+    "references/upstream/phuryn--competitor-analysis/index.md"
+  ],
+  "engineering-core": [
+    "references/upstream/superpowers--test-driven-development/index.md",
+    "references/upstream/superpowers--systematic-debugging/index.md",
+    "references/upstream/superpowers--writing-plans/index.md",
+    "references/upstream/superpowers--verification-before-completion/index.md",
+    "references/code-review-and-quality.md",
+    "references/upstream/addy--code-simplification/index.md",
+    "references/upstream/addy--source-driven-development/index.md",
+    "references/upstream/wshobson--error-handling-patterns/index.md"
+  ],
+  "security-baseline": [
+    "references/upstream/owasp--owasp-security/index.md"
+  ],
+  "security-appsec": [
+    "../security-baseline/references/upstream/addy--security-and-hardening/index.md",
+    "references/upstream/sentry--security-review/index.md",
+    "references/upstream/sentry--gha-security-review/index.md",
+    "references/upstream/wshobson--stride-analysis-patterns/index.md",
+    "references/upstream/wshobson--auth-implementation-patterns/index.md",
+    "references/upstream/wshobson--pci-compliance/index.md",
+    "references/upstream/wshobson--gdpr-data-handling/index.md"
+  ],
+  "architecture": [
+    "references/upstream/addy--api-and-interface-design/index.md",
+    "references/upstream/addy--documentation-and-adrs/index.md",
+    "references/upstream/addy--deprecation-and-migration/index.md",
+    "references/upstream/wshobson--architecture-patterns/index.md",
+    "references/upstream/superpowers--brainstorming/index.md",
+    "references/upstream/superpowers--dispatching-parallel-agents/index.md"
+  ],
+  "frontend-web": [
+    "references/upstream/addy--frontend-ui-engineering/index.md",
+    "references/upstream/addy--accessibility-engineering/index.md",
+    "references/upstream/wshobson--nextjs-app-router-patterns/index.md",
+    "references/upstream/wshobson--react-state-management/index.md",
+    "references/upstream/wshobson--tailwind-design-system/index.md",
+    "references/upstream/wshobson--typescript-advanced-types/index.md",
+    "../engineering-core/references/performance-optimization/index.md"
+  ],
+  "backend-node": [
+    "references/upstream/wshobson--nodejs-backend-patterns/index.md",
+    "references/upstream/wshobson--api-design-principles/index.md",
+    "references/upstream/wshobson--postgresql-table-design/index.md",
+    "references/upstream/wshobson--sql-optimization-patterns/index.md",
+    "references/upstream/supabase--supabase-postgres-best-practices/index.md",
+    "references/upstream/addy--observability-and-instrumentation/index.md"
+  ],
+  "ios-swift": [
+    "references/upstream/twostraws--swiftui-pro/index.md",
+    "references/upstream/avdlee--swiftui-expert-skill/index.md",
+    "references/upstream/avdlee--swift-concurrency/index.md",
+    "references/upstream/avdlee--swift-testing-expert/index.md",
+    "references/upstream/wshobson--mobile-ios-design/index.md"
+  ],
+  "android-kotlin": [
+    "references/upstream/silvermoon--android-architecture/index.md",
+    "references/upstream/silvermoon--android-data-layer/index.md",
+    "references/upstream/silvermoon--android-viewmodel/index.md",
+    "references/upstream/silvermoon--android-coroutines/index.md",
+    "references/upstream/silvermoon--android-retrofit/index.md",
+    "references/upstream/silvermoon--compose-ui/index.md",
+    "references/upstream/silvermoon--compose-navigation/index.md",
+    "references/upstream/silvermoon--android-testing/index.md",
+    "references/upstream/silvermoon--android-accessibility/index.md",
+    "references/upstream/hamen--jetpack-compose-audit/index.md",
+    "references/upstream/skydoves--using-strong-skipping-correctly/index.md",
+    "references/upstream/android--edge-to-edge/index.md",
+    "references/upstream/android--navigation-3/index.md"
+  ],
+  "qa-testing": [
+    "references/upstream/qa--test-strategy/index.md",
+    "references/upstream/qa--risk-based-testing/index.md",
+    "references/upstream/qa--playwright-automation/index.md",
+    "references/upstream/qa--test-reliability/index.md",
+    "references/upstream/qa--mobile-testing/index.md",
+    "references/upstream/qa--accessibility-testing/index.md"
+  ],
+  "devops-sre": [
+    "references/upstream/addy--ci-cd-and-automation/index.md",
+    "references/upstream/addy--shipping-and-launch/index.md",
+    "references/upstream/wshobson--slo-implementation/index.md",
+    "references/upstream/wshobson--github-actions-templates/index.md",
+    "references/upstream/wshobson--deployment-pipeline-design/index.md",
+    "references/upstream/wshobson--postmortem-writing/index.md",
+    "references/upstream/terrashark/index.md"
+  ],
+  "data-analytics": [
+    "references/upstream/nimrodfisher--data-quality-audit/index.md",
+    "references/upstream/nimrodfisher--query-validation/index.md",
+    "references/upstream/nimrodfisher--semantic-model-builder/index.md",
+    "references/upstream/nimrodfisher--ab-test-analysis/index.md",
+    "references/upstream/nimrodfisher--funnel-analysis/index.md",
+    "references/upstream/nimrodfisher--cohort-analysis/index.md",
+    "references/upstream/nimrodfisher--root-cause-investigation/index.md",
+    "references/upstream/nimrodfisher--dashboard-specification/index.md",
+    "references/upstream/nimrodfisher--insight-synthesis/index.md",
+    "references/upstream/wshobson--kpi-dashboard-design/index.md"
+  ],
+  "marketing-growth": [
+    "references/upstream/coreyhaines--product-marketing/index.md",
+    "references/upstream/coreyhaines--marketing-plan/index.md",
+    "references/upstream/coreyhaines--ai-seo/index.md",
+    "references/upstream/coreyhaines--seo-audit/index.md",
+    "references/upstream/coreyhaines--ads/index.md",
+    "references/upstream/coreyhaines--cro/index.md",
+    "references/upstream/coreyhaines--ab-testing/index.md",
+    "references/upstream/coreyhaines--social/index.md"
+  ],
+  "bulk-ops": []
+}

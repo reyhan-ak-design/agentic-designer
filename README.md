@@ -1,62 +1,67 @@
 <p align="center"><img src="docs/assets/banner.png" alt="Agentic Designer: a design studio of Claude Code agents" width="100%"></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-8b7cf6">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-22c1d6">
+  <img alt="version" src="https://img.shields.io/badge/version-1.5.1-1e3fc8">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-ffc56b">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-0b0b12">
   <img alt="Figma" src="https://img.shields.io/badge/works%20in-Figma-f24e1e">
 </p>
 
-**Agentic Designer** turns Claude Code into a small product-design studio. You brief it like a design lead; **Jarvis**, a
-senior product-designer agent, plans in a few lines, builds real screens in Figma with *your* design system, looks at what it
-built, polishes it, and checks it with a lint script, then a separate critic reviews it with fresh eyes.
+**Agentic Designer** turns Claude Code into a product studio of 21 agents. You brief it like a design lead. **Pak Bayu**, the lead
+designer, locks references from real products first, plans in a few lines and builds the screens in Figma with *your* design
+system. A separate critic, **Mbak Sekar**, then judges the screenshots without ever seeing the plan.
 
 
 ## What it does
 - **Designs and builds in Figma**: real components and tokens from your DS, any industry and visual style, phones,
   tablets, web, foldables (Fold/Flip) and dual-screen devices in portrait and landscape, with min/max-width specs for devs.
 - **Explores**: `/explore` builds three genuinely different directions (safe · strong · bold), never three recolors.
-- **Reviews itself honestly**: Fresh Eyes sees only screenshots, your taste file and a rubric; a pixel-diff mode checks small edits.
+- **Starts from references**: no frame is drawn until screens from real products are locked, so the direction is never a default.
+- **Reviews itself honestly**: Mbak Sekar sees only screenshots, the locked references and your taste file; a pixel-diff mode checks small edits.
 - **Remembers your design system**: `/add-ds` reads it once (tokens per brand × theme, sizes, fonts, component keys); after
   that agents stop re-querying Figma. `/new-brand` and `/optimize-brand` manage brand modes safely (preview → dry run → one mode).
 - **Prototypes**: interactive HTML with a device viewer (phone, landscape, foldable, dual-screen) or clickable Figma flows.
 - **Motion**: Figma Smart Animate, **Lottie JSON**, or a dev spec (durations, easings) from your motion tokens.
-- **Writes the documents**: PRDs and change summaries in a fixed, reviewable format.
+- **Illustrates**: a brand illustration system, spot art and empty states as clean SVG.
+- **Writes**: in-product copy, marketing copy, PRDs, research plans and change summaries.
+- **Goes on to build**: web, iOS, Android and backend engineers, plus DevOps, security and QA, routed by a tech lead.
 - **Keeps the canvas clean**: no notes or annotations in your files; explanations stay in chat.
 - **Shows its work**: a live 3D office where you can watch the agents walk to their desks, grab skills, and hand off.
 
 ## How it works
 ```mermaid
 flowchart LR
-  B[Brief] --> P[Plan ≤ 15 lines]
+  B[Brief] --> R[Reference lock]
+  R --> P[Plan, 12 lines at most]
   P --> H[Rough hero in Figma]
-  H --> F{Fresh Eyes gate}
-  F -- direction OK --> BU[Build with DS components + tokens]
-  F -- slop / weak --> P
-  BU --> PO[2 screenshot-driven polish passes]
-  PO --> L[Lint: tokens · contrast · naming · states]
+  H --> F{Mbak Sekar}
+  F -- direction OK --> BU[Build with your components and tokens]
+  F -- weak --> P
+  BU --> PO[2 polish passes from screenshots]
+  PO --> L[Lint: tokens, contrast, naming, states]
   L --> S[Short summary in chat]
 ```
 
-| Agent | Role | Model |
-|---|---|---|
-| **Jarvis** | Lead product designer, plans, builds, polishes in Figma | Opus |
-| **Fresh Eyes** | Independent visual critic (screenshots + taste + rubric only) | Sonnet |
-| **Pandu** | Prototypes (HTML / Figma), motion, Lottie | Opus |
-| **Desi** | Design systems, brand modes, DS change proposals | Opus |
-| **Pram** | PRDs, one-pagers, research | Opus |
-| **Wulan** | UX writing and localization | Sonnet |
-| **Dev** | iOS / Android / web feasibility | Sonnet |
-| **Sari** | Nightly learning from references and your taste | Sonnet |
+Pak Bayu works alone by default and calls a teammate only when the job needs one.
 
-<!-- Screenshots: add your own (fictional brands only) to docs/screens/ and uncomment.
-<p align="center">
-  <img src="docs/screens/01-explore-three-directions.png" width="49%">
-  <img src="docs/screens/02-foldable-postures.png" width="49%">
-  <img src="docs/screens/03-new-brand-preview.png" width="49%">
-  <img src="docs/screens/04-office-3d.png" width="49%">
-</p>
--->
+| Team | Agent | Does |
+|---|---|---|
+| **Design** | **Pak Bayu** | Leads, designs and builds in Figma |
+| | **Mbak Sekar** | Independent critic, from screenshots only |
+| | **Mbak Desi** | Design systems, tokens, brand modes |
+| | **Mbak Kirana** | Illustration |
+| | **Mas Pandu** | Motion, Lottie, motion code |
+| | **Mas Galih** | Interactive prototypes |
+| | **Mas Joko** | Bulk Figma and file work |
+| **Product and words** | **Mas Pram** | PRDs, scope, prioritization |
+| | **Mbak Nala** | UX research |
+| | **Mbak Wulan** | UX writing and localization |
+| | **Mbak Ayu** | Marketing and brand copy |
+| **Engineering** | **Mas Arka** | Tech lead, architecture, routing |
+| | **Mas Raka** · **Mas Dimas** · **Mas Andra** | Web · iOS · Android |
+| | **Mas Fajar** | Backend |
+| | **Mas Satria** · **Mas Teguh** · **Mbak Tari** | DevOps · security · QA |
+| **Data and growth** | **Mbak Dita** · **Mbak Maya** | Analytics · marketing, SEO, CRO |
 
 ## Quick start
 Requirements: [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) or Cowork (plain chat can't run subagents, files or
@@ -68,16 +73,21 @@ shows the loaded version and warns if Node.js is missing.
 claude plugin marketplace add https://github.com/reyhan-ak-design/agentic-designer.git
 claude plugin install agentic-designer@agentic-designer-marketplace --scope project
 ```
-**Option B, Claude desktop app:** download `agentic-designer-personal-plugin-v1.1.0.zip` from Releases →
+**Option B, Claude desktop app:** download `agentic-designer-personal-plugin-v1.5.1.zip` from Releases →
 **Customize → Plugins → + → Upload plugin**.
 
-Then, in your design workspace: `/init` → `/doctor` → `/add-ds <your Figma DS link>` (or try the built-in demo DS) → brief Jarvis.
+Then, in your design workspace: `/init` → `/doctor` → `/add-ds <your Figma DS link>` (or try the built-in demo DS) → brief Pak Bayu.
 
 ## Commands
 | Command | What it does |
 |---|---|
 | `/explore` | Three directions for a screen |
 | `/fold`, `/responsivemobile` | Foldable / dual-screen and responsive Android + iPhone versions |
+| `/duo` | iPhone Duo: outer and inner displays, side bars, the fold |
+| `/refs` · `/illustrate` · `/copy` | Lock references · illustrate · write marketing or in-product copy |
+| `/critique` · `/a11y` · `/harden` | Independent review · accessibility audit · states and edge cases |
+| `/bolder` · `/quieter` · `/distill` · `/polish` | Push it · calm it · strip it · finish it |
+| `/feature` · `/research` · `/marketing` | Build a feature end to end · research · go to market |
 | `/prototype` · `/motion` | Prototype (HTML or Figma) · animation (Figma, Lottie, dev spec) |
 | `/add-ds` · `/refresh-ds` | Store your design system once · refresh what changed |
 | `/new-brand` · `/optimize-brand` | New brand mode with preview · audit a brand against the base |
@@ -96,10 +106,12 @@ Then, in your design workspace: `/init` → `/doctor` → `/add-ds <your Figma D
 ```
 
 ## Quality & safety
-- 121 automated checks (`node tools/test.mjs`): scripts, manifests, brand tools, prototype lint, pixel-diff, naming grammar.
+- 190 automated checks (`node tools/test.mjs`): scripts, manifests, brand tools, prototype lint, pixel-diff, naming grammar.
 - Design-system edits are dry-run first, use tested helpers (variant clones keep their property references), and are audited after every change.
 - Brand tools write only to the brand collection and only to the one target mode; everything is previewed before Figma is touched.
 
 ## Credits
+Some skills adapt open-source work; sources and licenses are in [CREDITS](plugins/agentic-designer/CREDITS.md) and [licenses](plugins/agentic-designer/licenses).
+
 Made by **Reyhan Adinata Kurniawan**, product designer. three.js (MIT) is loaded from a CDN for the office.
 Licensed under the [MIT License](LICENSE).

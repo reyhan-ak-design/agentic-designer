@@ -1,5 +1,5 @@
 # Agentic Designer — 3D office
-A live view of the studio: Jarvis plus 7 specialists in a glass building (library, meeting room, pantry, studio, nap pods,
+A live view of the studio: Pak Bayu plus 20 specialists in a glass building (library, meeting room, pantry, studio, nap pods,
 lounge). The server (`bin/server.mjs`) streams `agentic-designer-work/_telemetry/events.jsonl` (written by `emit.js`) to the
 page; opening it mid-session replays the current session so the view is correct. 100% our own code; three.js via CDN.
 

@@ -46,15 +46,19 @@ body.panel-hidden #toggle{right:16px}
 // =================== world constants ===================
 const B = { x0: -30, x1: 30, z0: -20, z1: 20 };            // building footprint
 const WALL_H = 3.4, CUT_H = 1.15;                           // full height / cutaway height
-const PEOPLE = { jarvis:['Jarvis','Studio Lead','#8b7cf6'], 'fresh-eyes':['Fresh Eyes','Critic','#22c1d6'], desi:['Desi','Design System','#2bb8a8'],
-  pram:['Pram','PM · Research','#4f8cf7'], wulan:['Wulan','Copy · Localization','#f472b6'], pandu:['Pandu','Prototype · Motion','#f2c94c'],
-  dev:['Dev','iOS · Android · Web','#6b8fb8'], sari:['Sari','Research','#3bbf8f'] };
-const TEAM_ORDER = ['jarvis','fresh-eyes','pandu','desi','pram','wulan','dev','sari'];
+const PEOPLE = { bayu:['Pak Bayu','Studio Lead','#8b7cf6'], sekar:['Mbak Sekar','Critic','#22c1d6'], desi:['Mbak Desi','Design System','#2bb8a8'],
+  wulan:['Mbak Wulan','UX Writing','#f472b6'], pandu:['Mas Pandu','Motion','#f2c94c'], galih:['Mas Galih','Prototyping','#f59e0b'], kirana:['Mbak Kirana','Illustration','#ec7b9c'],
+  pram:['Mas Pram','Product','#4f8cf7'], nala:['Mbak Nala','UX Research','#60a5fa'], arka:['Mas Arka','Tech Lead','#64748b'], raka:['Mas Raka','Web','#0ea5e9'],
+  fajar:['Mas Fajar','Backend','#10b981'], dimas:['Mas Dimas','iOS','#94a3b8'], andra:['Mas Andra','Android','#84cc16'], satria:['Mas Satria','DevOps','#f97316'],
+  teguh:['Mas Teguh','Security','#ef4444'], tari:['Mbak Tari','QA','#a855f7'], dita:['Mbak Dita','Data','#14b8a6'], maya:['Mbak Maya','Marketing','#e879f9'],
+  ayu:['Mbak Ayu','Copywriter','#fb7185'], joko:['Mas Joko','Operator','#a8a29e'] };
+const TEAM_ORDER = ['bayu','sekar','desi','wulan','pandu','galih','kirana','pram','nala','arka','raka','fajar','dimas','andra','satria','teguh','tari','dita','maya','ayu','joko'];
+const ALIASES = { 'fresh-eyes': 'sekar', runner: 'joko', dev: 'arka', jarvis: 'bayu' };
 // rooms: key, name, icon, x0, x1, z0, z1, floor, door side ('s' = south wall on z1, 'n' = north wall on z0), door x
 const ROOMS = [
   ['library', 'Library & Research', '📚', -30, -14, -20, -9, 'wood2', 's', -22],
   ['meeting', 'Meeting Room', '🗣️', -14, -2, -20, -9, 'carpetLilac', 's', -8],
-  ['leo', "Jarvis Studio", '👑', -2, 8, -20, -9, 'wood', 's', 3],
+  ['leo', "Bayu Studio", '👑', -2, 8, -20, -9, 'wood', 's', 3],
   ['pantry', 'Pantry & Café', '☕', 8, 30, -20, -9, 'tile', 's', 14],
   ['product', 'Product & Content', '📋', -30, -14, -6, 6, 'wood', 'n', -22],
   ['studio', 'Design Studio', '🎨', -14, 10, -6, 6, 'wood', 'n', -2],
@@ -241,7 +245,7 @@ wall('x', -6, B.x0, B.x1, { openings: ROOMS.filter(r => r[5] === -6).map(r => do
 wall('x', 6, B.x0, B.x1, { openings: EXTRA_DOORS.map(d => doorAt(d[2])) });                     // middle rooms south doors
 wall('x', 9, B.x0, B.x1, { openings: ROOMS.filter(r => r[5] === 9).map(r => doorAt(r[9])) });   // bottom rooms north doors
 const vx = (arr, z0, z1, glassSet = []) => arr.forEach(x => wall('z', x, z0, z1, { glassWall: glassSet.includes(x) }));
-vx([-14, -2, 8], -20, -9, [-2]);   // library | meeting | jarvis (glass front side) | pantry
+vx([-14, -2, 8], -20, -9, [-2]);   // library | meeting | bayu (glass front side) | pantry
 vx([-14, 10], -6, 6);              // product | studio | production
 vx([-16, -2, 14], 9, 20);          // nap | engineering | play | lobby
 // plaques (flat on walls, beside doors, facing corridors) + floor decals
@@ -299,26 +303,26 @@ const lampMats = [];
 // =================== rooms ===================
 const desks = {};
 // Product & Content
-rug(-22, 0, 7.5, 6, '#dbe8ff'); pod(-22, 0, ['pram', 'wulan'], desks, '#bcd0f5'); bookshelf(-29.4, -2, Math.PI / 2, 2.2); bookshelf(-29.4, 2, Math.PI / 2, 2.2);
+rug(-22, 0, 7.5, 6, '#dbe8ff'); pod(-22, 0, ['pram', 'wulan', 'nala', 'ayu'], desks, '#bcd0f5'); bookshelf(-29.4, -2, Math.PI / 2, 2.2); bookshelf(-29.4, 2, Math.PI / 2, 2.2);
 wallArt(-22, 1.9, -5.88, 0, 3, 1.3, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { g.fillStyle = pick(['#ffe08a', '#bde0fe', '#ffc8dd', '#caffbf']); g.fillRect(20 + (i % 6) * 80, 20 + Math.floor(i / 6) * 100, 64, 64); } });
 plant(-16, -5, 0.9); plant(-28.8, 5.2, 1); lamp(-22, 0);
 // Design Studio (8)
 rug(-7, 0, 7.4, 6, '#ffe1dc'); rug(3.2, 0, 7.4, 6, '#ffe9d6');
-pod(-7, 0, ['pandu', 'fresh-eyes'], desks, '#f5c6bd');
+pod(-7, 0, ['pandu', 'sekar', 'galih', 'kirana'], desks, '#f5c6bd');
 wallArt(-2, 2.0, 5.88, Math.PI, 5, 1.4, (g, w, h) => { g.fillStyle = '#fff8f0'; g.fillRect(0, 0, w, h); ['#f26b6b', '#f6a93b', '#4f8cf7', '#34c77b', '#c46cf0'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(50 + i * 95, h / 2, 34, 0, 7); g.fill(); }); g.fillStyle = '#27303f'; g.font = '700 26px Inter'; g.fillText('Moodboard', 20, 30); });
 armchair(-13, 4.6, Math.PI * 0.75, '#f59e9e'); plant(-13.3, -5.2, 1); plant(9.2, 5.2, 1); tallPlant(9.2, -5.2); lamp(-7, 0); lamp(3.2, 0);
 // Production
-rug(20, 0, 7.4, 6, '#e3f7ea'); pod(20, 0, ['desi'], desks, '#bfe6cc');
+rug(20, 0, 7.4, 6, '#e3f7ea'); pod(20, 0, ['desi', 'maya', 'dita', 'joko'], desks, '#bfe6cc');
 { rbox(3, 0.8, 0.8, 0.05, WOODL, 27.4, 0.4, -3.6); for (let i = 0; i < 4; i++) rbox(0.35, 0.6, 0.04, 0.04, DARK, 26.2 + i * 0.8, 1.1, -3.6).rotation.x = -0.3; block(27.4, -3.6, 3, 0.8, 0.15); }
 wallArt(20, 1.9, -5.88, 0, 3.2, 1.2, (g, w, h) => { g.fillStyle = '#eafff1'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f7a4d'; g.font = '700 44px Inter'; g.fillText('Build → QA → Ship', 30, h / 2 + 14); });
 tallPlant(29, 5.2); plant(11, 5.2); lamp(20, 0);
 // Engineering
-rug(-9, 14.5, 7, 6, '#eef0f4'); { const e = {}; pod(-9, 14.5, ['dev'], e, '#d6dbe4'); Object.assign(desks, e); }
+rug(-9, 14.5, 12.4, 6, '#eef0f4'); { const e = {}; pod(-12.2, 14.5, ['arka', 'raka', 'fajar', 'dimas'], e, '#d6dbe4'); pod(-5.8, 14.5, ['andra', 'satria', 'teguh', 'tari'], e, '#d6dbe4'); Object.assign(desks, e); }
 for (let i = 0; i < 2; i++) { rbox(0.9, 2.2, 0.9, 0.06, DARK, -14.8 + i * 1.1, 1.1, 19.2); for (let k = 0; k < 6; k++) box(0.7, 0.04, 0.02, new THREE.MeshStandardMaterial({ color: '#34c77b', emissive: '#34c77b', emissiveIntensity: 0.8 }), -14.8 + i * 1.1, 0.5 + k * 0.3, 18.74, scene, false); block(-14.8 + i * 1.1, 19.2, 0.9, 0.9, 0.1); }
 wallArt(-9, 1.9, 19.88, Math.PI, 3.2, 1.2, (g, w, h) => { g.fillStyle = '#1f2430'; g.fillRect(0, 0, w, h); g.fillStyle = '#7cf2c8'; g.font = '600 30px monospace'; ['$ ship --prod', '> tests passing ✓', '> build 0.5.4'].forEach((t, i) => g.fillText(t, 24, 50 + i * 44)); });
 plant(-3, 10, 1); tallPlant(-3, 19); lamp(-9, 14.5);
-// Jarvis's office
-rug(3, -14.5, 6, 5, '#ece6ff'); desks.jarvis = deskUnit(3, -15.6, 0, '#e9dcff'); bookshelf(3, -19.4, 0, 3); sofa(6.8, -12.2, -Math.PI / 2, '#b9a8ff'); tallPlant(-1.2, -19.2); plant(7.3, -19.3, 0.9); lamp(3, -14.5);
+// Bayu's office
+rug(3, -14.5, 6, 5, '#ece6ff'); desks.bayu = deskUnit(3, -15.6, 0, '#e9dcff'); bookshelf(3, -19.4, 0, 3); sofa(6.8, -12.2, -Math.PI / 2, '#b9a8ff'); tallPlant(-1.2, -19.2); plant(7.3, -19.3, 0.9); lamp(3, -14.5);
 wallArt(-1.88, 1.9, -14.5, Math.PI / 2, 2.4, 1.4, (g, w, h) => { g.fillStyle = '#f7f0ff'; g.fillRect(0, 0, w, h); g.fillStyle = '#4a3aa8'; g.font = '700 40px Inter'; g.fillText('Ship bar:', 24, 70); g.font = '500 30px Inter'; g.fillText('avg ≥ 4 · no Sev ≥ 3', 24, 130); });
 // Meeting room
 rug(-8, -14.5, 9, 6.5, '#ddd5ff');
@@ -331,7 +335,7 @@ const rack = {}; const RACK = ['Craft', 'Layout · Visual', 'Critique', 'Domain 
 rug(-22, -14.5, 12, 8, '#e2f4ef');
 RACK.forEach((r, i) => { const bs = i < 5 ? bookshelf(-28.2 + i * 2.6, -19.5, 0, 2.3) : bookshelf(-29.5, -16.6 + (i - 5) * 2.6, Math.PI / 2, 2.3);
   const lab = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.34), new THREE.MeshStandardMaterial({ map: plaqueTex(r, '', '#fff8ec', '#6b4f2e', 700, 130) })); lab.position.set(0, 2.55, 0.22); bs.g.add(lab); rack[r] = bs; });
-desks.sari = deskUnit(-19.5, -12.2, 0, '#e2f4ef'); armchair(-24, -12, Math.PI, '#8fd1c1'); armchair(-26, -12, Math.PI, '#f6c453'); plant(-15, -10, 1); lamp(-22, -14.5); lamp(-19.5, -12.2);
+armchair(-24, -12, Math.PI, '#8fd1c1'); armchair(-26, -12, Math.PI, '#f6c453'); plant(-15, -10, 1); lamp(-22, -14.5); lamp(-19.5, -12.2);
 // Pantry & Café
 rug(19, -14, 18, 8, '#fff4e8');
 { rbox(16, 0.95, 0.9, 0.05, WHITE, 19, 0.47, -19.2); rbox(16.1, 0.08, 1, 0.05, WOOD, 19, 0.98, -19.2); block(19, -19.2, 16, 0.9, 0.15);
@@ -466,8 +470,7 @@ function goSleep(a) { const pod = sleepPods.find(p => !p.used);
   goDesk(a, () => { a.mode = 'napping'; a.next = performance.now() + 60000; setStatus(a, 'napping', '💤'); }); }
 function faceTo(a, x, z) { a.face = Math.atan2(x - a.pos.x, z - a.pos.z); }
 function wander(a) { leavePod(a);
-  if (!isWorkHours() && a.id !== 'sari') return goSleep(a);
-  if (a.id === 'sari' && isSariTime()) return goDesk(a, () => { a.mode = 'working'; setStatus(a, 'studying', '📚'); });
+  if (!isWorkHours()) return goSleep(a);
   const kind = pick(['pantry', 'cafe', 'cafe', 'lounge', 'pingpong', 'arcade', 'library', 'window', 'desk', 'desk']);
   if (kind === 'desk') return goDesk(a, () => { setStatus(a, 'at desk', null); a.next = performance.now() + 9000 + Math.random() * 12000; });
   const spot = reserve(a, POI[kind]); if (!spot) { a.next = performance.now() + 3000; return; }
@@ -492,28 +495,28 @@ function rackFor(s = '') { if (/^domain-/.test(s)) return 'Domain Packs'; if (/^
   if (/prd|one-pager|doc-export|research|localization/.test(s)) return 'Docs'; if (/critique|tech-review|checklist/.test(s)) return 'Critique'; if (/layout|visual/.test(s)) return 'Layout · Visual'; return 'Craft'; }
 function toolIcon(tool = '', file = '') { if (/figma/i.test(tool)) return '🎨'; if (/mobbin/i.test(tool)) return '📱'; if (/Web(Search|Fetch)/.test(tool)) return '🔎'; if (tool === 'Skill' || /[\\/]skills[\\/]/.test(file)) return '📚';
   if (/^(Read|Grep|Glob)$/.test(tool)) return '📄'; if (/^(Write|Edit|MultiEdit)$/.test(tool)) return '✍️'; if (/^(Agent|Task)$/.test(tool)) return '🗣️'; return '💻'; }
-const DESIGNERS = new Set(['pandu', 'fresh-eyes', 'desi']);
+const DESIGNERS = new Set(['pandu', 'sekar', 'desi', 'galih', 'kirana']);
 function work(a, icon) { a.busyUntil = performance.now() + 60000; if (a.mode === 'sleeping' || a.mode === 'napping') { leavePod(a); a.mode = 'idle'; }
   if (a.mode === 'working') return setStatus(a, 'working', icon); if (a.goingToWork) return;
   a.goingToWork = true; setStatus(a, 'on it', '📋'); goDesk(a, () => { a.goingToWork = false; a.mode = 'working'; setStatus(a, 'working', icon); }); }
-function handle(e) { const a = agents[e.agent] || agents.jarvis, leo = agents.jarvis, you = agents.manager;
+function handle(e) { if (ALIASES[e.agent]) e.agent = ALIASES[e.agent]; const a = agents[e.agent] || agents.bayu, leo = agents.bayu, you = agents.manager;
   switch (e.event) {
     case 'SessionStart': log('<b>Session started</b>'); break;
-    case 'UserPromptSubmit': show(you, '💬'); setTimeout(() => show(you, null), 4000); work(leo, '📋'); log('<b>You</b> → Jarvis'); break;
-    case 'SubagentStart': work(a, '📋'); log(`<b>Jarvis</b> → ${a.name}`); break;
+    case 'UserPromptSubmit': show(you, '💬'); setTimeout(() => show(you, null), 4000); work(leo, '📋'); log('<b>You</b> → Bayu'); break;
+    case 'SubagentStart': work(a, '📋'); log(`<b>Bayu</b> → ${a.name}`); break;
     case 'PreToolUse': { const skill = e.tool === 'Skill' ? e.target : ((e.file || '').match(/[\\/]skills[\\/]([^\\/]+)/) || [])[1];
       if (skill) { const r = rack[rackFor(skill)]; log(`<b>${a.name}</b> grabs <b>${skill}</b>`);
         if (r) { r.books.forEach(b => b.material.emissive = new THREE.Color('#ffd66b')); setTimeout(() => r.books.forEach(b => b.material.emissive = new THREE.Color('#000')), 1800); }
         if (a.mode !== 'walking' && !a.goingToWork) { release(a); leavePod(a); setStatus(a, 'getting equipment', '📚'); a.goingToWork = true; goTo(a, pick(POI.library), 'standing', () => { a.goingToWork = false; work(a, '💻'); }); } break; }
       work(a, toolIcon(e.tool, e.file || '')); break; }
-    case 'SubagentStop': { a.busyUntil = 0; a.goingToWork = false; setStatus(a, 'handing off', '✅'); a.doc.visible = true; log(`<b>${a.name}</b> → Jarvis (handoff)`);
+    case 'SubagentStop': { a.busyUntil = 0; a.goingToWork = false; setStatus(a, 'handing off', '✅'); a.doc.visible = true; log(`<b>${a.name}</b> → Bayu (handoff)`);
       const meet = DESIGNERS.has(a.id); const spot = meet ? reserve(a, POI.meeting) : null; const dest = spot || [leo.seat.x + 1.1, leo.seat.z + 0.6];
       goTo(a, dest, meet ? 'sitting' : 'standing', () => { faceTo(a, meet ? -8 : leo.pos.x, meet ? -14.5 : leo.pos.z); setTimeout(() => { a.doc.visible = false; show(a, null); a.mode = 'idle'; a.next = performance.now() + 1500; }, 6000); });
       if (meet) { const ls = reserve(leo, POI.meeting); if (ls) { setStatus(leo, 'critique', '🗣️'); goTo(leo, ls, 'sitting', () => { faceTo(leo, -8, -14.5); setTimeout(() => { release(leo); work(leo, '💻'); }, 6500); }); } }
       break; }
-    case 'Notification': release(leo); setStatus(leo, 'waiting for you', '✋'); goTo(leo, [you.seat.x - 1.3, you.seat.z - 0.2], 'waiting', () => faceTo(leo, you.pos.x, you.pos.z)); log('<b>Jarvis</b> needs your input'); break;
+    case 'Notification': release(leo); setStatus(leo, 'waiting for you', '✋'); goTo(leo, [you.seat.x - 1.3, you.seat.z - 0.2], 'waiting', () => faceTo(leo, you.pos.x, you.pos.z)); log('<b>Bayu</b> needs your input'); break;
     case 'Stop': release(leo); leo.busyUntil = 0; leo.goingToWork = false; setStatus(leo, 'reporting', '📨'); leo.doc.visible = true;
-      goTo(leo, [you.seat.x - 1.3, you.seat.z - 0.2], 'standing', () => { faceTo(leo, you.pos.x, you.pos.z); show(you, '📨'); log('<b>Jarvis</b> → You: summary');
+      goTo(leo, [you.seat.x - 1.3, you.seat.z - 0.2], 'standing', () => { faceTo(leo, you.pos.x, you.pos.z); show(you, '📨'); log('<b>Bayu</b> → You: summary');
         setTimeout(() => { leo.doc.visible = false; show(you, null); setStatus(leo, 'idle', null); leo.mode = 'idle'; leo.next = performance.now() + 3000; }, 4500); }); break;
   }
   if (e.usage) { const t = e.usage.input + e.usage.output + e.usage.cache_read + e.usage.cache_write; a.tokens = e.usageScope === 'session' ? t : a.tokens + t;
@@ -598,7 +601,7 @@ const clock = new THREE.Clock(); let chatTimer = 0; let frameNo = 0, shadowDirty
   steam.forEach(({ s, o }) => { const on = now < steamUntil; s.visible = on; if (on) { const k = (t * 0.6 + o) % 1; s.position.set(12 + Math.sin(k * 6 + o) * 0.08, 1.7 + k * 0.8, -19.2); s.material.opacity = 1 - k; } });
   for (const p of pets) { if (!p.path.length && now > p.next) { const r = Math.random();
       if (p.kind === 'cat' && r < 0.3) { p.sleep = now + 9000 + Math.random() * 9000; p.next = p.sleep; }
-      else if (p.kind === 'dog' && r < 0.35) { const l = agents.jarvis.pos; p.path = findPath(p.pos.x, p.pos.z, l.x + 0.9, l.z + 0.9); }
+      else if (p.kind === 'dog' && r < 0.35) { const l = agents.bayu.pos; p.path = findPath(p.pos.x, p.pos.z, l.x + 0.9, l.z + 0.9); }
       else { const s = pick(PET_SPOTS); p.path = findPath(p.pos.x, p.pos.z, s[0], s[1]); } }
     const moving = followPath(p, p.speed, dt); if (!moving && !p.path.length && p.next < now && !(p.sleep > now)) p.next = now + 2500 + Math.random() * 6000;
     if (p.face !== undefined) p.g.rotation.y = p.face; const sleeping = now < p.sleep; p.g.position.set(p.pos.x, moving ? Math.abs(Math.sin(t * 14)) * 0.04 : 0, p.pos.z);

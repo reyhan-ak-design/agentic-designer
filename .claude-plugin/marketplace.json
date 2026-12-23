@@ -7,8 +7,8 @@
     {
       "name": "agentic-designer",
       "source": "./plugins/agentic-designer",
-      "description": "Agentic Designer \u2014 a full product design team in Claude Code, working in Figma.",
-      "version": "1.1.0"
+      "description": "Agentic Designer (personal) \u2014 a full product design team in Claude Code, working in Figma.",
+      "version": "1.5.1"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "name": "kas-warung",
+  "palette": {
+    "pen": {
+      "base": "#2346c4",
+      "shadow": "#1c379c",
+      "highlight": "#5a76d9",
+      "note": "#c9d3f3"
+    },
+    "wood": {
+      "base": "#b97a3e",
+      "shadow": "#96602c",
+      "highlight": "#d29a5d",
+      "deep": "#6f4a24"
+    },
+    "coin": {
+      "base": "#d9a441",
+      "shadow": "#b5852c",
+      "highlight": "#ecc56f"
+    },
+    "paper": {
+      "white": "#ffffff",
+      "rule": "#d6dbe5",
+      "ink": "#16181c",
+      "ground": "#e9ecf1",
+      "page-shade": "#eef0f4"
+    }
+  },
+  "tolerance": 4,
+  "maxHues": 3,
+  "light": "top-left",
+  "shading": "3-tone",
+  "stroke": {
+    "widths": [
+      1.2,
+      1.3,
+      1.5,
+      1.6
+    ]
+  },
+  "corner": [
+    2,
+    4,
+    6
+  ],
+  "perspective": "isometric 30\u00b0",
+  "detail": "medium",
+  "people": "none",
+  "texture": "none"
+}

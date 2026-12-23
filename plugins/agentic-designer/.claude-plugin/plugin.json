@@ -1,7 +1,7 @@
 {
   "name": "agentic-designer",
-  "version": "1.1.0",
-  "description": "A product design studio as Claude Code agents: Jarvis (designs, builds and polishes in Figma for every industry, style and device incl. foldables), Fresh Eyes critic, Pandu (prototypes, motion, Lottie), Desi (design systems, brand modes), Pram (PRDs & research), Wulan (copy & localization), Dev (engineering), Sari (learning). Stored design-system knowledge, tested Figma helpers, lint, 3D office.",
+  "version": "1.5.1",
+  "description": "A full product studio as 21 Claude agents led by Pak Bayu: design, design system, illustration, motion, prototyping, UX writing and copy, PM and research, web, backend, iOS, Android, DevOps, security, QA, data and marketing. Each agent has its consolidated skill preloaded (no skill search), strict anti-AI-slop rules, Definition of Done, pinned stacks, and lints for screens, HTML, motion, Lottie and illustration.",
   "author": {
     "name": "Reyhan Adinata Kurniawan"
   },
@@ -11,7 +11,11 @@
     "product-design",
     "ui-ux",
     "design-system",
-    "agents"
+    "agents",
+    "software-house",
+    "illustration",
+    "motion",
+    "prototyping"
   ],
   "license": "MIT"
 }

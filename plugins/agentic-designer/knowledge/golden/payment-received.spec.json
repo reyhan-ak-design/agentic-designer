@@ -1,0 +1,15 @@
+{ "name": "pembayaran-diterima", "w": 160, "h": 160, "fps": 60, "duration": 0.5, "loop": false,
+  "layers": [
+    { "name": "check", "shapes": [ { "type": "path", "d": "M-20 2 L-6 16 L22 -14" } ], "fill": null,
+      "stroke": { "color": "#1f7a4a", "width": 7, "cap": "round" },
+      "trim": { "end": [ { "t": 0.2, "v": 0 }, { "t": 0.45, "v": 100, "ease": "out" } ] },
+      "transform": { "position": [80, 80], "anchor": [0, 0], "rotation": 0, "opacity": 100, "scale": 100 } },
+    { "name": "ring", "shapes": [ { "type": "ellipse", "size": [104, 104], "position": [0, 0] } ], "fill": null,
+      "stroke": { "color": "#1f7a4a", "width": 5, "cap": "round" },
+      "trim": { "end": [ { "t": 0.0, "v": 0 }, { "t": 0.25, "v": 100, "ease": "out" } ] },
+      "transform": { "position": [80, 80], "anchor": [0, 0], "rotation": -90, "scale": 100, "opacity": 100 } },
+    { "name": "disc", "shapes": [ { "type": "ellipse", "size": [104, 104], "position": [0, 0] } ], "fill": { "color": "#e5f2ea" }, "stroke": null,
+      "transform": { "position": [80, 80], "anchor": [0, 0], "rotation": 0,
+        "scale": [ { "t": 0.1, "v": [94, 94] }, { "t": 0.3, "v": [100, 100], "ease": "out" } ],
+        "opacity": [ { "t": 0.1, "v": 0 }, { "t": 0.3, "v": 100, "ease": "out" } ] } }
+  ] }

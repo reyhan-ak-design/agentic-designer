@@ -2,17 +2,17 @@
 description: Make a responsive mobile version for Android AND iPhone — Android by Android window size classes, iPhone by Apple's own rules — plan first, build after the Manager's yes
 argument-hint: <screen or Figma link> [devices/sizes, e.g. "Fold, Flip, tablet, iPhone 16 Pro Max landscape"]
 ---
-Use the `window-size-classes` skill (plus `adaptive-devices` for foldable postures, hinge, and min/max widths) on: $ARGUMENTS
+Use `skills/product-design/references/window-size-classes/` (plus `skills/product-design/references/adaptive-devices/` for foldable postures, hinge, and min/max widths) on: $ARGUMENTS
 
 Two platforms, two rulebooks — never copy one platform's layout onto the other:
 - **Android frames:** follow Android window size classes exactly (width 600 / 840 / 1200 / 1600 dp, height 480 / 900 dp),
   Material 3 components, navigation per class (bottom bar → rail → drawer), canonical layouts.
-- **iPhone/iPad frames:** follow `skills/window-size-classes/references/iphone-rules.md` — Apple size classes
+- **iPhone/iPad frames:** follow `skills/product-design/references/window-size-classes/references/iphone-rules.md` — Apple size classes
   (compact / regular), HIG components, tab bar, safe areas, Dynamic Island, sheets. iPhone has no foldable: map a
   foldable request to the matching iPhone landscape / iPad class.
 
 Steps:
-0. **First, ask with a popup** — call the `AskUserQuestion` tool (load it via ToolSearch if deferred) BEFORE anything else,
+0. **First, ask with a popup** — call the the choice popup tool (load it via ToolSearch if deferred) BEFORE anything else,
    unless $ARGUMENTS already says the platform clearly. Ask in Indonesian:
    - Question 1 — header "Platform": "Versi responsive untuk platform mana?" (single choice)
      options: "Keduanya (Android + iPhone)" (Recommended) · "Android saja" · "iPhone saja"

@@ -1,6 +1,6 @@
 ---
 name: office
-description: Start, stop, or check the Agentic Designer 3D office — a live three.js studio (http://127.0.0.1:4317) where Jarvis works at his desk and each specialist (Fresh Eyes, Pandu, Desi, Pram, Wulan, Dev, Sari) walks to work, grabs skills from the library, hands off, and naps at night. Streams the plugin's own activity log, read-only. Use when the Manager asks to open/turn on/turn off the office, kantor, studio view, or agent dashboard.
+description: "Start, stop, or check the Agentic Designer 3D office: a live three.js studio (http://127.0.0.1:4317) where Pak Bayu and his 20 teammates work at their desks, hand off, take breaks and nap at night. Streams the plugin activity log, read-only. Use when the Manager asks to open, turn on or off the office, kantor, studio view, or agent dashboard."
 argument-hint: "[start|stop|status|restart] [--port N]"
 ---
 
